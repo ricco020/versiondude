@@ -54,5 +54,5 @@ export function middleware(req) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|assets|og|favicon|robots\\.txt|sitemap|.*\\.).*)"],
+  matcher: ["/((?!_next|api|go/|assets|og|favicon|robots\\.txt|sitemap|.*\\.).*)"],
 };

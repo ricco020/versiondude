@@ -11,7 +11,17 @@ function enAid() {
   return t >= BF.from && t < BF.until ? BF.aid : AID.en;
 }
 
+// 29/11 : les liens passent par /go/contabo (route serveur qui journalise une ligne [go] puis renvoie en 307
+// vers le meme lien CJ et le meme SID) : avant, aucun clic versiondude n etait visible sur le VPS (go-clics-heure.py).
+// Le lien BF est desormais choisi a la requete et non plus au build.
 export function contaboAltUrl(loc, slug, pos) {
+  const l = ['en', 'fr', 'es', 'de', 'it', 'pt'].includes(loc) ? loc : 'en';
+  const q = new URLSearchParams({ l, src: String(slug || '') });
+  if (pos) q.set('pos', pos);
+  return `/go/contabo?${q.toString()}`;
+}
+
+export function contaboCjUrl(loc, slug, pos) {
   const aid = (loc !== 'en' && AID[loc]) || enAid();
   // 19/11 : la langue termine le SID. Le slug est celui de l article EN, donc fr, it, pt et en partageaient
   // le meme SID et le meme lien 12454592 : une vente CJ ne disait pas quelle langue l avait faite.

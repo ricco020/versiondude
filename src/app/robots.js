@@ -22,8 +22,8 @@ const AI_AGENTS = [
 export default function robots() {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      ...AI_AGENTS.map((ua) => ({ userAgent: ua, allow: "/" })),
+      { userAgent: "*", allow: "/", disallow: "/go/" },
+      ...AI_AGENTS.map((ua) => ({ userAgent: ua, allow: "/", disallow: "/go/" })),
     ],
     sitemap: "https://versiondude.net/sitemap.xml",
     host: "https://versiondude.net",
