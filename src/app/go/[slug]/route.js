@@ -8,8 +8,20 @@ export const dynamic = "force-dynamic";
 const BOT = /bot|crawl|spider|slurp|preview|headless|^curl\/|^wget\/|python|go-http|axios|node-fetch|okhttp|java\//i;
 const clean = (v, n) => String(v || "").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, n);
 
+// 29/11 : /go/proton (offres Proton 38 Pass et 7 Mail seulement, liste blanche) : les CTA Proton sortaient en direct
+// avec aff_sub=versiondude seul, donc ni clic visible sur le VPS ni vente Proton rattachable a une page.
+// Meme lien qu avant (aff_sub2=bf2026) + aff_sub3=<slug>-<pos>-<langue>.
+const PROTON_OFFERS = new Set(["38", "7"]);
+function protonUrl(offer, src, pos, loc) {
+  const sub3 = [src || "na", pos || "btn", loc].join("-").slice(0, 100);
+  return `https://go.getproton.me/aff_c?offer_id=${offer}&aff_id=18294&aff_sub=versiondude&aff_sub2=bf2026&aff_sub3=${sub3}`;
+}
+
 export function GET(req, { params }) {
-  if (params.slug !== "contabo") return new Response("Not found", { status: 404 });
+  if (params.slug !== "contabo" && params.slug !== "proton") return new Response("Not found", { status: 404 });
+  const offer = clean(req.nextUrl.searchParams.get("o"), 4);
+  if (params.slug === "proton" && !PROTON_OFFERS.has(offer)) return new Response("Not found", { status: 404 });
+  const slugLog = params.slug === "proton" ? `proton-${offer}` : "contabo";
   const q = req.nextUrl.searchParams;
   const loc = clean(q.get("l"), 2) || "en";
   const src = clean(q.get("src"), 80);
@@ -17,11 +29,11 @@ export function GET(req, { params }) {
   const ua = req.headers.get("user-agent") || "";
   const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
   if (!ua || BOT.test(ua) || /prefetch|prerender/i.test(`${req.headers.get("purpose") || ""} ${req.headers.get("sec-purpose") || ""}`)) {
-    console.log(`[go] robot filtre slug=contabo ua=${ua.slice(0, 80)}`);
+    console.log(`[go] robot filtre slug=${slugLog} ua=${ua.slice(0, 80)}`);
     return new Response(null, { status: 204, headers });
   }
   console.log(
-    `[go] preuve=${req.cookies.get("go_h")?.value === "1" ? 1 : 0} slug=contabo ref=${req.headers.get("referer") ? 1 : 0} src=${src || "-"} pos=${pos || "-"} loc=${loc}`,
+    `[go] preuve=${req.cookies.get("go_h")?.value === "1" ? 1 : 0} slug=${slugLog} ref=${req.headers.get("referer") ? 1 : 0} src=${src || "-"} pos=${pos || "-"} loc=${loc}`,
   );
-  return new Response(null, { status: 307, headers: { ...headers, Location: contaboCjUrl(loc, src, pos) } });
+  return new Response(null, { status: 307, headers: { ...headers, Location: params.slug === "proton" ? protonUrl(offer, src, pos, loc) : contaboCjUrl(loc, src, pos) } });
 }

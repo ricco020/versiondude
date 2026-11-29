@@ -60,3 +60,14 @@ export const CONTABO_EARLY_LABEL = {
   it: { pre: 'Vuoi provarlo su un server che controlli?', link: 'Cloud VPS di Contabo', post: ': accesso root completo e IPv4 pubblico (link di affiliazione).' },
   pt: { pre: 'Quer testar num servidor que controla?', link: 'Cloud VPS da Contabo', post: ': acesso root completo e IPv4 pública (link de afiliado).' },
 };
+
+// 29/11 : un CTA Proton direct (go.getproton.me, offres 38 et 7) passe par /go/proton pour journaliser le clic
+// et porter la page dans aff_sub3 ; toute autre URL reste telle quelle.
+export function ctaHref(url, loc, slug, pos) {
+  const m = /^https:\/\/go\.getproton\.me\/aff_c\?offer_id=(38|7)&aff_id=18294&/.exec(String(url || ''));
+  if (!m) return url;
+  const l = ['en', 'fr', 'es', 'de', 'it', 'pt'].includes(loc) ? loc : 'en';
+  const q = new URLSearchParams({ o: m[1], l, src: String(slug || '') });
+  if (pos) q.set('pos', pos);
+  return `/go/proton?${q.toString()}`;
+}
