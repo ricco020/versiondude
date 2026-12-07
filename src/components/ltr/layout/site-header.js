@@ -47,6 +47,16 @@ export default function SiteHeader({ locale = "en" }) {
                   <Link className="nav-link px-3 fw-semibold" href={n.href}>{n.text}</Link>
                 </li>
               ))}
+              <li className="nav-item">
+                <a
+                  href={`https://wg.vpnsmith.com/?ref=vd-nav-${locale}&utm_source=versiondude&utm_medium=nav`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-link px-3 fw-semibold"
+                >
+                  WG Manager
+                </a>
+              </li>
               <li className="nav-item ms-lg-3 d-flex gap-2">
                 {LOCALES.map((l) => (
                   <a key={l} href={localeHref(l)}
