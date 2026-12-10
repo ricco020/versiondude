@@ -44,7 +44,6 @@ export default function Footer({ locale = "en" }) {
               <li><Link href={`${p}/semver-compare`} className="text-white-50">{(TOOL_LABELS[locale] || TOOL_LABELS.en)[0]}</Link></li>
               <li><Link href={`${p}/semver-range-checker`} className="text-white-50">{(TOOL_LABELS[locale] || TOOL_LABELS.en)[1]}</Link></li>
               <li><Link href={`${p}/projects`} className="text-white-50">{s.ui.allProjects}</Link></li>
-              <li><a href={`https://wg.vpnsmith.com/?ref=vd-footer-${locale}&utm_source=versiondude&utm_medium=footer`} target="_blank" rel="noopener noreferrer" className="text-white-50">WG Manager</a></li>
             </ul>
           </div>
         </div>
