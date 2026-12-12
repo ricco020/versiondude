@@ -32,8 +32,16 @@ export function GET(req, { params }) {
     console.log(`[go] robot filtre slug=${slugLog} ua=${ua.slice(0, 80)}`);
     return new Response(null, { status: 204, headers });
   }
+  const target = params.slug === "proton" ? protonUrl(offer, src, pos, loc) : contaboCjUrl(loc, src, pos);
+  // 12/12 : sans src ni referer, aucun lien du site n a pu produire ce clic (429 hits le 09/12, 5 langues a egalite,
+  // robot hreflang non filtre par l UA) : pas de 307 vers CJ (clic invalide sur le compte affilie), page a bouton.
+  if (!src && !req.headers.get("referer")) {
+    console.log(`[go] sans-src slug=${slugLog} loc=${loc}`);
+    const html = `<!doctype html><html lang="${loc}"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>versiondude</title></head><body style="font-family:Georgia,serif;max-width:32rem;margin:4rem auto;padding:0 1rem"><p>Affiliate link (versiondude earns a commission, the price is the same for you).</p><p><a rel="sponsored nofollow" href="${target.replace(/&/g, "&amp;")}" style="display:inline-block;padding:.7rem 1.2rem;background:#111;color:#fff;text-decoration:none;border-radius:6px">Continue</a></p></body></html>`;
+    return new Response(html, { status: 200, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
+  }
   console.log(
     `[go] preuve=${req.cookies.get("go_h")?.value === "1" ? 1 : 0} slug=${slugLog} ref=${req.headers.get("referer") ? 1 : 0} src=${src || "-"} pos=${pos || "-"} loc=${loc}`,
   );
-  return new Response(null, { status: 307, headers: { ...headers, Location: params.slug === "proton" ? protonUrl(offer, src, pos, loc) : contaboCjUrl(loc, src, pos) } });
+  return new Response(null, { status: 307, headers: { ...headers, Location: target } });
 }
