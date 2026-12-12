@@ -3,6 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { t, LOCALES } from "@/data/site-i18n";
 import { slugFor, enSlugOf } from "@/data/articles";
+import { contaboAltUrl } from "@/data/contabo-alt";
+
+// 12/12 : lien permanent en en-tete vers l offre qui vend (Contabo, seul programme a ventes CJ du reseau), lien affilie declare.
+const VPS_LABEL = { en: "Cloud VPS (affiliate)", fr: "Cloud VPS (affilié)", es: "Cloud VPS (afiliado)", de: "Cloud VPS (Affiliate)", it: "Cloud VPS (affiliato)", pt: "Cloud VPS (afiliado)" };
 
 export default function SiteHeader({ locale = "en" }) {
   const s = t(locale);
@@ -47,6 +51,9 @@ export default function SiteHeader({ locale = "en" }) {
                   <Link className="nav-link px-3 fw-semibold" href={n.href}>{n.text}</Link>
                 </li>
               ))}
+              <li className="nav-item">
+                <a className="nav-link px-3 fw-semibold text-danger" href={contaboAltUrl(locale, "header", "nav")} rel="sponsored nofollow noopener">{VPS_LABEL[locale] || VPS_LABEL.en}</a>
+              </li>
               <li className="nav-item ms-lg-3 d-flex gap-2">
                 {LOCALES.map((l) => (
                   <a key={l} href={localeHref(l)}
