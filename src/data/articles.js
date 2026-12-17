@@ -26,7 +26,7 @@ export function getSections(article, locale = "en") {
 
 const PROTON = {
   pass: {
-    url: 'https://go.getproton.me/aff_c?offer_id=38&aff_id=18294&aff_sub=versiondude&aff_sub2=bf2026',
+    url: 'https://www.tkqlhce.com/click-101772413-13382109',
     label: { en: 'Try Proton Pass', fr: 'Essayer Proton Pass', es: 'Probar Proton Pass', de: 'Proton Pass testen', it: 'Prova Proton Pass', pt: 'Experimentar o Proton Pass' },
     sublabel: {
       en: 'Open-source, end-to-end encrypted password manager from the makers of Proton Mail. Price read on proton.me on 1 December 2026: Pass Plus is $23.88 for the first 12 months, then $35.88 a year, with a 30-day money-back guarantee; your country\'s price shows before you pay.',
@@ -38,7 +38,7 @@ const PROTON = {
     },
   },
   mail: {
-    url: 'https://go.getproton.me/aff_c?offer_id=7&aff_id=18294&aff_sub=versiondude&aff_sub2=bf2026',
+    url: 'https://www.tkqlhce.com/click-101772413-13382109',
     label: { en: 'Try Proton Mail', fr: 'Essayer Proton Mail', es: 'Probar Proton Mail', de: 'Proton Mail testen', it: 'Prova Proton Mail', pt: 'Experimentar o Proton Mail' },
     sublabel: {
       en: 'End-to-end encrypted, Swiss-based email built on open-source cryptography. Price read on proton.me on 1 December 2026: Mail Plus is $47.88 a year (about $3.99 a month), with a 30-day money-back guarantee; your country\'s price shows before you pay.',
@@ -152,7 +152,7 @@ const AGENT_ISOLATION_CTA = {
 // Passkeys / passwordless article: Proton Pass is an open-source password manager that
 // stores passkeys, so it fits an article about moving to passkey-based, phishing-resistant login.
 const PASSKEYS_CTA = {
-  url: 'https://go.getproton.me/aff_c?offer_id=38&aff_id=18294&aff_sub=versiondude&aff_sub2=bf2026',
+  url: 'https://www.tkqlhce.com/click-101772413-13382109',
   label: {"en": "Try Proton Pass", "fr": "Essayer Proton Pass", "es": "Probar Proton Pass", "de": "Proton Pass testen", "it": "Prova Proton Pass", "pt": "Experimentar o Proton Pass"},
   sublabel: {"en": "Passkeys need somewhere to live. Proton Pass - an open-source, end-to-end encrypted manager from the makers of Proton Mail - stores and syncs passkeys across your devices so you can move to phishing-resistant login. Price read on proton.me on 1 December 2026: Pass Plus is $23.88 for the first 12 months, then $35.88 a year, with a 30-day money-back guarantee; your country's price shows before you pay.", "fr": "Les passkeys ont besoin d'un endroit ou vivre. Proton Pass - gestionnaire open source, chiffre de bout en bout, par les createurs de Proton Mail - stocke et synchronise vos passkeys sur tous vos appareils pour passer a une connexion resistante au phishing. Prix relu sur proton.me le 1er décembre 2026 : Pass Plus coûte 23,88 $ les 12 premiers mois, puis 35,88 $ par an, avec 30 jours satisfait ou remboursé ; le prix de votre pays s'affiche avant le paiement.", "es": "Las passkeys necesitan un lugar donde vivir. Proton Pass - gestor open source, cifrado de extremo a extremo, de los creadores de Proton Mail - almacena y sincroniza tus passkeys en todos tus dispositivos para pasar a un inicio de sesion resistente al phishing. Precio leído en proton.me el 1 de diciembre de 2026: Pass Plus cuesta 23,88 $ los primeros 12 meses, luego 35,88 $ al año, con garantía de reembolso de 30 días; el precio de tu país aparece antes de pagar.", "de": "Passkeys brauchen einen Ort zum Leben. Proton Pass - ein Open-Source-Manager mit Ende-zu-Ende-Verschlusselung von den Machern von Proton Mail - speichert und synchronisiert Passkeys uber Ihre Gerate hinweg, damit Sie zu phishing-resistenter Anmeldung wechseln konnen. Preis am 1. Dezember 2026 auf proton.me gelesen: Pass Plus kostet 23,88 $ für die ersten 12 Monate, danach 35,88 $ pro Jahr, mit 30 Tagen Geld-zurück-Garantie; der Preis für Ihr Land wird vor der Zahlung angezeigt.", "it": "Le passkey hanno bisogno di un posto dove vivere. Proton Pass - gestore open source con cifratura end-to-end, dai creatori di Proton Mail - archivia e sincronizza le passkey su tutti i tuoi dispositivi per passare a un accesso resistente al phishing. Prezzo letto su proton.me il 1° dicembre 2026: Pass Plus costa 23,88 $ per i primi 12 mesi, poi 35,88 $ all'anno, con garanzia di rimborso di 30 giorni; il prezzo del tuo paese compare prima del pagamento.", "pt": "As passkeys precisam de um lugar onde viver. O Proton Pass - gestor open source com cifragem ponta a ponta, dos criadores do Proton Mail - guarda e sincroniza passkeys em todos os seus dispositivos para passar a um inicio de sessao resistente ao phishing. Preço lido em proton.me a 1 de dezembro de 2026: o Pass Plus custa 23,88 $ nos primeiros 12 meses, depois 35,88 $ por ano, com garantia de reembolso de 30 dias; o preço do seu país aparece antes de pagar."},
 };

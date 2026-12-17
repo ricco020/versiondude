@@ -14,7 +14,8 @@ const clean = (v, n) => String(v || "").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0
 const PROTON_OFFERS = new Set(["38", "7"]);
 function protonUrl(offer, src, pos, loc) {
   const sub3 = [src || "na", pos || "btn", loc].join("-").slice(0, 100);
-  return `https://go.getproton.me/aff_c?offer_id=${offer}&aff_id=18294&aff_sub=versiondude&aff_sub2=bf2026&aff_sub3=${sub3}`;
+  // 17/12 : compte Proton desactive, sortie vers NordVPN (CJ), sid = sous-id.
+  return `https://www.tkqlhce.com/click-101772413-13382109?sid=${encodeURIComponent(sub3)}`;
 }
 
 export function GET(req, { params }) {
